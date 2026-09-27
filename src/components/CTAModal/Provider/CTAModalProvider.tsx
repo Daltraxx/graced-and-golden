@@ -3,9 +3,10 @@
 import { useState, useEffect, useCallback } from "react";
 import CTAModal from "../Modal/CTAModal";
 
-export default function CTAModalProvider({
+export default function CTAModalProvider({enabled, 
   children,
 }: {
+  enabled: boolean;
   children: React.ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,6 +21,9 @@ export default function CTAModalProvider({
 
   // Check localStorage to determine if the modal should be shown
   useEffect(() => {
+    if (!enabled) {
+      return; // Don't show the modal if it's not enabled
+    }
     let subscribed = null;
     let ctaModalClosed = null;
     try {

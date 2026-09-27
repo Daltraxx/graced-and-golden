@@ -48,7 +48,7 @@ export default function RootLayout({
       <body>
         <Header />
         <main>
-          <CTAModalProvider>{children}</CTAModalProvider>
+          <CTAModalProvider enabled={false}>{children}</CTAModalProvider>
         </main>
         <Footer />
         <PrismicPreview repositoryName={repositoryName} />
