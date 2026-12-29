@@ -257,8 +257,8 @@ const MainServices: FC<MainServicesProps> = ({ slice }) => {
                     field={item.description}
                     components={addOnsComponents}
                   />
-                </section>
-              ))}
+                  </section>
+                ))}
             </section>
           </section>
 
